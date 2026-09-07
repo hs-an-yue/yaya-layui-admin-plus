@@ -20,6 +20,8 @@ layui.use(function (){
 
     /*
      * 生成菜单
+     * 1. 从后端获取生成菜单的数据
+     * 2. 调用 yaya_general_menu 函数生成菜单
      */
     $.ajax({
         type:'GET',/* 请求方式 */
@@ -34,7 +36,8 @@ layui.use(function (){
                 let list = resp.data;
                 //通过后端数据生成菜单列表
                 let menuStr = yaya_general_menu(list);
-                $("#yaya-menu").append(menuStr);//将生成的菜单设置到指定位置显示
+                //将生成的菜单设置到指定位置显示
+                $("#yaya-menu").append(menuStr);
                 //给菜单绑定事件
                 dropdown.on('click(yaya-menu)', function(options){
                     //将选项li对应的ID保存到本地存储
