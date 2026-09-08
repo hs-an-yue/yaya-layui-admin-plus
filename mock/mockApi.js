@@ -10,8 +10,7 @@ const MockApi = (function () {
     const mockDB = {
         // 用户账号数据
         users: [
-            { username: "admin", password: "123456", name: "管理员" },
-            { username: "user", password: "123456", name: "普通用户" }
+            { username: "admin", password: "123456", nickname: "管理员" }
         ]
     };
 
@@ -25,7 +24,7 @@ const MockApi = (function () {
 
     return {
         /**
-         * 模拟登录接口 POST /api/login
+         * 模拟登录接口
          * @param {Object} params {username,password}
          */
         login: async function (params) {
@@ -40,9 +39,13 @@ const MockApi = (function () {
                     code: 0,
                     msg: "登录成功",
                     data: {
-                        token: mockToken,
-                        username: user.username,
-                        name: user.name
+                        token: mockToken,/* 登录成功返回给前端的令牌 */
+                        user:{
+                            username: user.username,/* 用户账号 */
+                            nickname: user.nickname, /* 用户名 */
+                            isRoot:true,/* 是否是超级管理员 */
+                            perms:['user-add','user-del','user-import','dept-add','dept-del'] /* 当前用户的权限列表 */
+                        }
                     }
                 }
             } else {
@@ -55,12 +58,13 @@ const MockApi = (function () {
         },
 
         /**
-         * 退出登录 POST /api/logout
+         * 模拟退出登录接口
          */
         logout: async function () {
             await delay(200);
             mockToken = null;
             localStorage.removeItem("token");
+            localStorage.removeItem("user");
             return { code: 0, msg: "退出成功" }
         }
     }

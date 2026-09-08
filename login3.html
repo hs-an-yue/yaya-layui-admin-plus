@@ -270,9 +270,11 @@
             form.on('submit(login)', function(data){
                 let field = data.field; // 获取表单字段值
 
-                //调用模拟登录接口
+                //调用模拟登录接口(正式开发时将这个换成真实的后端API接口即可)
                 MockApi.login(field).then(res=>{
                     if(res.code===0){
+                        //模拟登录成功,将后端的信息保存到本地存储中
+                        localStorage.setItem("user",JSON.stringify(res.data.user));
                         //跳转到index.html
                         location.href="index.html";
                     }else {
@@ -282,6 +284,7 @@
                     layer.msg(e);
                     console.error("异常:",e)
                 });
+
 
 
                 return false; // 阻止默认 form 跳转
